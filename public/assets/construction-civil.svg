@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="22%" r="85%">
+      <stop offset="0" stop-color="#2b2b2b"/>
+      <stop offset=".45" stop-color="#121212"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1a1a"/>
+      <stop offset="1" stop-color="#040404"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- Background, blueprint grid, overhead light -->
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="930" fill="url(#grid)"/>
+  <polygon points="290,40 610,40 860,1200 40,1200" fill="url(#beam)"/>
+  <rect x="270" y="22" width="360" height="30" rx="6" fill="#fff" opacity=".6" filter="url(#soft)"/>
+  <rect x="300" y="28" width="300" height="14" rx="4" fill="#f2f2f2"/>
+
+  <!-- Distant cable-stayed bridge -->
+  <g stroke="#fff" fill="none" opacity=".38">
+    <path d="M565 872H900" stroke-width="5"/>
+    <path d="M565 884H900" stroke-width="1.5"/>
+    <path d="M752 884V610l10-18 10 18v274" stroke-width="4"/>
+    <path d="M756 700h12" stroke-width="2"/>
+    <g stroke-width="1.2">
+      <path d="M762 615L585 872M762 625L615 872M762 635L645 872M762 645L675 872M762 655L705 872M762 665L730 872"/>
+      <path d="M762 615L900 812M762 625L900 834M762 635L900 852M762 645L880 872M762 655L850 872M762 665L815 872"/>
+    </g>
+    <path d="M600 884v46M700 884v46M820 884v46" stroke-width="3"/>
+  </g>
+  <circle cx="762" cy="596" r="3.5" fill="#fff" filter="url(#glow)"/>
+
+  <!-- Steel frame under construction -->
+  <g>
+    <!-- completed glass floors -->
+    <rect x="120" y="742" width="300" height="188" fill="url(#glass)"/>
+    <g stroke="#fff" stroke-opacity=".12" stroke-width="1">
+      <path d="M145 742v188M170 742v188M220 742v188M245 742v188M295 742v188M320 742v188M370 742v188M395 742v188"/>
+    </g>
+    <g fill="#fff" opacity=".55">
+      <rect x="150" y="760" width="14" height="30"/><rect x="250" y="822" width="14" height="30"/>
+      <rect x="325" y="760" width="14" height="30"/><rect x="200" y="885" width="14" height="30"/>
+      <rect x="375" y="885" width="14" height="30"/>
+    </g>
+    <!-- floor beams -->
+    <g stroke="#fff" stroke-opacity=".6" stroke-width="3">
+      <path d="M112 930H428M112 867H428M112 805H428M112 742H428M112 680H428M112 617H428M112 555H353M112 492H278"/>
+    </g>
+    <!-- columns -->
+    <g stroke="#fff" stroke-opacity=".75" stroke-width="5">
+      <path d="M120 930V430M195 930V455M270 930V492M345 930V555M420 930V617"/>
+    </g>
+    <!-- cross bracing -->
+    <g stroke="#fff" stroke-opacity=".35" stroke-width="2">
+      <path d="M120 742L195 680M195 742L120 680M270 680L345 617M345 680L270 617M195 617L270 555M270 617L195 555M120 555L195 492M195 555L120 492M345 742L420 680M420 742L345 680"/>
+    </g>
+    <!-- beam being placed glints -->
+    <circle cx="120" cy="430" r="3" fill="#fff" filter="url(#glow)"/>
+    <circle cx="420" cy="617" r="3" fill="#fff" filter="url(#glow)"/>
+  </g>
+
+  <!-- Tower crane -->
+  <g stroke="#fff" fill="none" stroke-linejoin="round">
+    <!-- mast lattice -->
+    <g stroke-opacity=".85" stroke-width="3">
+      <path d="M520 930V292M552 930V292"/>
+    </g>
+    <path stroke-opacity=".45" stroke-width="1.6"
+      d="M520 930L552 900L520 870L552 840L520 810L552 780L520 750L552 720L520 690L552 660L520 630L552 600L520 570L552 540L520 510L552 480L520 450L552 420L520 390L552 360L520 330L552 300"/>
+    <!-- cab and slewing unit -->
+    <rect x="510" y="262" width="52" height="30" rx="3" stroke-width="2.5" fill="#1b1b1b"/>
+    <rect x="540" y="268" width="16" height="12" fill="#fff" fill-opacity=".7" stroke="none"/>
+    <!-- apex -->
+    <path d="M520 262L536 150L552 262" stroke-width="3"/>
+    <!-- jib (lattice) -->
+    <path d="M552 246H850M552 230H850" stroke-width="2.6"/>
+    <path stroke-opacity=".5" stroke-width="1.3"
+      d="M552 246L572 230L592 246L612 230L632 246L652 230L672 246L692 230L712 246L732 230L752 246L772 230L792 246L812 230L832 246L850 230"/>
+    <!-- counter-jib -->
+    <path d="M255 246H520M255 232H520" stroke-width="2.6"/>
+    <path stroke-opacity=".5" stroke-width="1.3" d="M275 246L295 232L315 246L335 232L355 246L375 232L395 246L415 232L435 246L455 232L475 246L495 232L520 246"/>
+    <rect x="262" y="248" width="70" height="40" fill="#222" stroke-width="2"/>
+    <path d="M262 262H332M262 276H332" stroke-opacity=".35" stroke-width="1"/>
+    <!-- pendant lines -->
+    <path d="M536 150L850 230M536 150L255 232" stroke-width="1.4" stroke-opacity=".7"/>
+    <!-- trolley, cable, hook and load -->
+    <rect x="708" y="246" width="26" height="9" fill="#fff" stroke="none" opacity=".85"/>
+    <path d="M716 255V505M726 255V505" stroke-width="1.2" stroke-opacity=".8"/>
+    <rect x="711" y="505" width="20" height="16" rx="2" fill="#fff" fill-opacity=".85" stroke="none"/>
+    <path d="M721 521v10a7 7 0 1 1-7 7" stroke-width="2.4"/>
+    <path d="M721 538L668 572M721 538L774 572" stroke-width="1.2" stroke-opacity=".7"/>
+    <rect x="640" y="572" width="162" height="14" fill="#1d1d1d" stroke-width="2.5"/>
+    <path d="M640 579H802" stroke-opacity=".35" stroke-width="1"/>
+  </g>
+  <!-- aviation lights -->
+  <circle cx="536" cy="148" r="4" fill="#fff" filter="url(#glow)"/>
+  <circle cx="850" cy="238" r="3" fill="#fff" filter="url(#glow)"/>
+  <circle cx="255" cy="238" r="3" fill="#fff" filter="url(#glow)"/>
+
+  <!-- Ground plane and reflections -->
+  <rect y="930" width="900" height="270" fill="url(#ground)"/>
+  <path d="M0 930H900" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+  <g stroke="#fff" stroke-opacity=".06">
+    <path d="M450 930L-300 1200M450 930L0 1200M450 930L250 1200M450 930L450 1200M450 930L650 1200M450 930L900 1200M450 930L1200 1200"/>
+    <path d="M0 980H900M0 1050H900M0 1140H900"/>
+  </g>
+  <rect x="112" y="930" width="316" height="160" fill="url(#reflect)" opacity=".7"/>
+  <rect x="520" y="930" width="32" height="200" fill="url(#reflect)"/>
+  <!-- site barriers -->
+  <g fill="#fff" fill-opacity=".5">
+    <rect x="60" y="912" width="40" height="6"/><rect x="440" y="912" width="40" height="6"/>
+    <rect x="580" y="912" width="40" height="6"/>
+  </g>
+  <g stroke="#fff" stroke-opacity=".4" stroke-width="2">
+    <path d="M64 918v12M96 918v12M444 918v12M476 918v12M584 918v12M616 918v12"/>
+  </g>
+</svg>
