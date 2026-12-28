@@ -3,10 +3,10 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
-const CARDS = '.card, .why-card, .ind-card, .svc-stage, .fact, .other-ind a, .contact-line, .form-card';
+const CARDS = '.card, .svc-stage, .fact, .other-ind a, .contact-line, .form-card';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-/* Page-wide motion: scroll reveals, card spotlight and tilt, parallax, timeline progress, progress bar.
+/* Page-wide motion: scroll reveals, card spotlight, parallax, timeline progress, progress bar.
    Runs again after each page change. Motion is skipped when the visitor prefers reduced motion. */
 export default function SiteEffects() {
   const pathname = usePathname();
@@ -41,25 +41,16 @@ export default function SiteEffects() {
       items.forEach(el => io.observe(el));
     }
 
-    /* cursor spotlight on cards, 3D tilt on industry cards */
+    /* cursor spotlight on cards */
     if (finePointer) {
       document.querySelectorAll(CARDS).forEach(el => el.classList.add('spot'));
       on(document, 'pointermove', e => {
         const el = e.target.closest?.('.spot');
         if (!el) return;
         const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        el.style.setProperty('--mx', `${x}px`);
-        el.style.setProperty('--my', `${y}px`);
-        if (!reduce && el.classList.contains('ind-card')) {
-          el.style.setProperty('--ry', `${((x / r.width - 0.5) * 8).toFixed(2)}deg`);
-          el.style.setProperty('--rx', `${((0.5 - y / r.height) * 8).toFixed(2)}deg`);
-        }
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
       }, { passive: true });
-      on(document, 'pointerout', e => {
-        const el = e.target.closest?.('.ind-card');
-        if (el && !el.contains(e.relatedTarget)) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); }
-      });
     }
 
     /* scroll-driven effects, at most once per frame */

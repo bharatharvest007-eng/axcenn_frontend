@@ -9,12 +9,14 @@ export const metadata = pageMeta({
 
 const CONTACT_PAGE = { '@type': 'ContactPage', name: 'Contact AXCENN CONSULTING', url: `${SITE_URL}/contact`, about: { '@id': `${SITE_URL}/#org` } };
 
+const HERO_IMAGE = { src: '/assets/yBqEbmNhidSYUjr60ZO4RSDLUA.png', position: 'center 70%', heroAlt: '' };
+
 export default function ContactPage() {
   return (
     <>
       <JsonLd graph={[breadcrumbs('Contact', '/contact'), CONTACT_PAGE, ORGANIZATION]} />
 
-      <PageHero>
+      <PageHero image={HERO_IMAGE}>
         <Breadcrumbs current="Contact" />
         <span className="eyebrow">Contact</span>
         <h1>Contact AXCENN CONSULTING</h1>

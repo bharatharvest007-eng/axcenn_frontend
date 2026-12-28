@@ -1,4 +1,5 @@
 // Server components shared by several pages.
+import Image from 'next/image';
 import Link from 'next/link';
 import { CONTACT_EMAIL, PROCESS_STEPS } from '@/lib/content';
 import EnquiryForm from './EnquiryForm';
@@ -42,11 +43,14 @@ export function Breadcrumbs({ trail = [], current }) {
   );
 }
 
+/** Photos are resized by Next.js; illustrations (.svg) are served as they are. */
+const HeroPicture = ({ alt, ...props }) => (props.src.endsWith('.svg') ? <img alt={alt} {...props} /> : <Image alt={alt} {...props} fill sizes="100vw" loading="eager" />);
+
 /** Heading area of the inner pages. `image` adds a background picture. */
 export function PageHero({ image, children, ...props }) {
   return (
     <section className={`page-hero has-orbs${image ? '' : ' plain'}`} {...props}>
-      {image && <div className="page-hero-bg"><img src={image.src} alt={image.heroAlt} style={{ objectPosition: image.position }} fetchPriority="high" /></div>}
+      {image && <div className="page-hero-bg"><HeroPicture src={image.src} alt={image.heroAlt} style={{ objectPosition: image.position }} fetchPriority="high" /></div>}
       <Orbs />
       <div className="container reveal">{children}</div>
     </section>

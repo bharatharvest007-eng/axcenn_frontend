@@ -11,12 +11,14 @@ export const metadata = pageMeta({
   path: '/services'
 });
 
+const HERO_IMAGE = { src: '/assets/s9zLAEedTJjK9vgTcmUQw8uZIKE.png', position: 'center 42%', heroAlt: '' };
+
 export default function ServicesPage() {
   return (
     <>
       <JsonLd graph={[breadcrumbs('Services', '/services'), FAQ_PAGE, service('Permanent Recruitment')]} />
 
-      <PageHero>
+      <PageHero image={HERO_IMAGE}>
         <Breadcrumbs current="Services" />
         <span className="eyebrow">Recruitment Services</span>
         <h1>Permanent Recruitment for US Employers</h1>

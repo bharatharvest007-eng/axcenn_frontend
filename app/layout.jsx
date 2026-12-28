@@ -1,13 +1,16 @@
-import { IBM_Plex_Sans, Plus_Jakarta_Sans, Urbanist } from 'next/font/google';
+import { IBM_Plex_Sans, Inter, Plus_Jakarta_Sans, Urbanist } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SiteEffects from '@/components/SiteEffects';
 import { SITE_URL } from '@/lib/seo';
 import './globals.css';
 
-const head = Urbanist({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-head', display: 'swap' });
+// Typography of www.axcennconsulting.com. Each family has one job; see --f-* in globals.css.
+const head = Plus_Jakarta_Sans({ subsets: ['latin'], weight: '700', variable: '--font-head', display: 'swap' });
+const ui = Urbanist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-ui', display: 'swap' });
 const body = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body', display: 'swap' });
-const ui = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-ui', display: 'swap' });
+const tagline = IBM_Plex_Sans({ subsets: ['latin'], weight: '500', style: 'italic', variable: '--font-tagline', display: 'swap', preload: false });
+const card = Inter({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-card', display: 'swap' });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,7 +25,7 @@ const NO_JS = '.svc-pane[hidden]{display:flex!important;margin-top:40px}#eqForm{
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-US" className={`${head.variable} ${body.variable} ${ui.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-US" className={[head, ui, body, tagline, card].map(f => f.variable).join(' ')} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Scroll reveals only hide content when JavaScript is running (.js in globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

@@ -23,8 +23,8 @@ This value is visible to visitors. Never put secrets in this file.
 
 ## Change the text
 
-- `lib/content.js`: services, process, FAQs and contact email
-- `lib/industries.js`: industry cards and the four industry pages
+- `lib/content.js`: services, process, mission, vision, core values, FAQs and contact email
+- `lib/industries.js`: the four industry pages and the "Industries We Serve" photos
 - `app/<page>/page.jsx`: everything else
 
 If you change the form fields or rules, change both `lib/enquiry.js` and `backend/lib/enquiries.js`.
@@ -33,4 +33,4 @@ If you change the form fields or rules, change both `lib/enquiry.js` and `backen
 
 1. Import the repository and set **Root Directory** to `frontend`.
 2. Deploy. No settings are needed.
-3. If the website's address is not axcennconsulting.com (with or without `www`), add it to `SITE_ORIGINS` on the backend. Otherwise the enquiry form is refused.
+3. If the website's address is not axcenn-frontend.vercel.app or axcennconsulting.com (with or without `www`), add it to `SITE_ORIGINS` on the backend. Otherwise the enquiry form is refused.

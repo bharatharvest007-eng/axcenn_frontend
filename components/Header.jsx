@@ -56,7 +56,7 @@ export default function Header() {
             <button type="button" ref={ddButton} aria-expanded={ddOpen} aria-controls="ddIndustries"
               onFocus={() => setDdDismissed(false)} onClick={() => { setDdDismissed(false); setDdOpen(o => !o); }}>Industries</button>
             <div className="dd-menu" id="ddIndustries">
-              <Link href="/#industries-d" onClick={chooseIndustry}>All Industries<small>Our four specialist sectors</small></Link>
+              <Link href="/#industries-d" onClick={chooseIndustry}>All Industries<small>The sectors we serve</small></Link>
               {INDUSTRIES.map(i => (
                 <Link key={i.slug} href={`/${i.slug}`} aria-current={current(`/${i.slug}`)} onClick={chooseIndustry}>{i.name}<small>{i.navRoles}</small></Link>
               ))}

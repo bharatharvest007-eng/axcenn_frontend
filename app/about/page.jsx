@@ -9,12 +9,14 @@ export const metadata = pageMeta({
   path: '/about'
 });
 
+const HERO_IMAGE = { src: '/assets/vqyYesf0cwMmuAaJGOY7T7TqcFU.png', position: 'center 60%', heroAlt: '' };
+
 export default function AboutPage() {
   return (
     <>
       <JsonLd graph={[breadcrumbs('About Us', '/about'), ORGANIZATION]} />
 
-      <PageHero>
+      <PageHero image={HERO_IMAGE}>
         <Breadcrumbs current="About Us" />
         <span className="eyebrow">About AXCENN</span>
         <h1>An India-based recruitment partner for US employers</h1>
@@ -26,7 +28,7 @@ export default function AboutPage() {
 
       <section className="section" aria-labelledby="whoTitle">
         <div className="container split">
-          <div className="split-img reveal"><Image src="/assets/afSSFoun60aGasEca4BUK3iHqg.png" alt="Professionals reviewing a world map on a digital display" width={3544} height={1944} sizes="(max-width: 980px) 100vw, 600px" /></div>
+          <div className="split-img framed reveal"><Image src="/assets/WX4z2BOkUAik5lloOZgC3VlbcOM.png" alt="Five professionals in business suits walking down a corridor" width={1252} height={768} sizes="(max-width: 980px) 100vw, 600px" /></div>
           <div className="reveal">
             <span className="eyebrow">Who We Are</span>
             <h2 id="whoTitle">A lean, specialist recruitment company</h2>
@@ -65,11 +67,14 @@ export default function AboutPage() {
               <li>Regular updates from sourcing through to interview and offer</li>
             </ul>
           </div>
-          <aside className="card glass reveal">
-            <h3>How we engage</h3>
-            <p style={{ marginBottom: 14 }}>We offer contingency-based permanent recruitment, subject to a recruitment agreement with mutually agreed commercial terms.</p>
-            <p><Link href="/services" className="link-arrow">How our service works <Arrow /></Link></p>
-          </aside>
+          <div className="split-stack">
+            <div className="split-img framed reveal"><Image src="/assets/ve39ctJ4uWpGz4Nu9bpgkTCxw.png" alt="Team in discussion around a meeting table" width={1252} height={1168} sizes="(max-width: 980px) 100vw, 600px" style={{ objectPosition: 'center 20%' }} /></div>
+            <aside className="card glass reveal">
+              <h3>How we engage</h3>
+              <p style={{ marginBottom: 14 }}>We offer contingency-based permanent recruitment, subject to a recruitment agreement with mutually agreed commercial terms.</p>
+              <p><Link href="/services" className="link-arrow">How our service works <Arrow /></Link></p>
+            </aside>
+          </div>
         </div>
       </section>
 

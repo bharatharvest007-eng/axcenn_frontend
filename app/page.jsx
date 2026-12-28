@@ -1,11 +1,11 @@
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import CountUp from '@/components/CountUp';
 import ServiceExplorer from '@/components/ServiceExplorer';
 import Spotlight from '@/components/Spotlight';
 import { Arrow, CtaBand, EnquirySection, JsonLd, Orbs, Process, SplitHeadline } from '@/components/sections';
-import { MARQUEE_ROWS, WHY_AXCENN } from '@/lib/content';
-import { INDUSTRIES } from '@/lib/industries';
+import { CORE_VALUES, MARQUEE_ROWS, PURPOSE, WHY_AXCENN } from '@/lib/content';
+import { INDUSTRIES, INDUSTRY_WALL } from '@/lib/industries';
 import { ORGANIZATION, SITE_URL, pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -20,22 +20,15 @@ function MarqueeList({ roles, copy }) {
   return <ul className="marquee-list" aria-hidden={copy || undefined}>{roles.map(([role, sector]) => <li className="marquee-item" key={role}>{role} <small>{sector}</small></li>)}</ul>;
 }
 
-function IndustryCard({ industry: { slug, name, image, card } }) {
-  const href = `/${slug}`;
-  const picture = { alt: image.cardAlt, style: { objectPosition: image.position } };
+function WallTile({ tile: { name, wide, small, height } }) {
+  const common = { alt: '', width: 1252, height };
+  const { props: { srcSet } } = getImageProps({ ...common, src: wide, sizes: '360px' });   // taller than it is wide, so it is cropped at the sides
+  const { props: img } = getImageProps({ ...common, src: small, sizes: '50vw' });
   return (
-    <article className="ind-card reveal">
-      <Link href={href} className="ind-card-img" tabIndex={-1} aria-hidden="true">
-        {image.src.endsWith('.svg') ? <img src={image.src} loading="lazy" {...picture} /> : <Image src={image.src} width={1024} height={1024} sizes="(max-width: 640px) 100vw, 600px" {...picture} />}
-      </Link>
-      <div className="ind-card-body">
-        <h3><Link href={href}>{name}</Link></h3>
-        <p>{card.summary}</p>
-        <h4 className="ind-roles-title">Example positions</h4>
-        <ul className="ind-roles">{card.positions.map(p => <li key={p}>{p}</li>)}</ul>
-        <Link href={href} className="link-arrow" aria-label={`Explore ${name} recruitment`}>{card.link} <Arrow /></Link>
-      </div>
-    </article>
+    <li className="wall-tile" style={{ aspectRatio: `1252 / ${height}` }}>
+      <picture><source media="(min-width: 1141px)" srcSet={srcSet} sizes="360px" /><img {...img} /></picture>
+      <span>{name}</span>
+    </li>
   );
 }
 
@@ -69,14 +62,29 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section className="section" id="industries-d" aria-labelledby="indTitle">
+      <section className="section" aria-label="Mission, vision and core values">
+        <div className="container purpose">
+          {PURPOSE.map(p => (
+            <article className="photo-card purpose-card reveal" key={p.title}>
+              <Image src={p.image} alt="" fill sizes="(max-width: 980px) 100vw, 600px" />
+              <h2>{p.title}</h2>
+              <p>{p.text}</p>
+            </article>
+          ))}
+          <h2 className="values-title reveal">Core Values</h2>
+          <ul className="values">
+            {CORE_VALUES.map(v => <li className="photo-card reveal" key={v.name}><Image src={v.image} alt="" fill sizes="(max-width: 980px) 50vw, 300px" /><span>{v.name}</span></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section wall-section" id="industries-d" aria-labelledby="wallTitle">
         <div className="container">
-          <div className="section-head reveal">
-            <span className="eyebrow">Industries We Specialize In</span>
-            <h2 id="indTitle">Focused on the industries that build and move America</h2>
-            <p>We concentrate on four sectors so we understand the roles, credentials and working conditions behind every requirement you share with us.</p>
+          <div className="section-head center reveal">
+            <h2 id="wallTitle">Industries We Serve</h2>
+            <p className="tagline">We adapt our recruitment strategy to the dynamics of every industry.</p>
           </div>
-          <div className="ind-cards">{INDUSTRIES.map(i => <IndustryCard industry={i} key={i.slug} />)}</div>
+          <div className="wall">{INDUSTRY_WALL.map(col => <ul className="reveal" key={col[0].name}>{col.map(t => <WallTile tile={t} key={t.name} />)}</ul>)}</div>
         </div>
       </section>
 
@@ -103,8 +111,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section has-orbs" aria-labelledby="whyTitle">
-        <Orbs />
+      <section className="section why" aria-labelledby="whyTitle">
         <div className="container">
           <div className="section-head center reveal">
             <span className="eyebrow">Why Choose AXCENN</span>
@@ -112,7 +119,7 @@ export default function HomePage() {
             <p>What working with AXCENN looks like in practice.</p>
           </div>
           <div className="why-grid">
-            {WHY_AXCENN.map((w, i) => <article className="why-card glass reveal" key={w.title}><span className="idx">0{i + 1}</span><h3>{w.title}</h3><p>{w.text}</p></article>)}
+            {WHY_AXCENN.map((w, i) => <article className="why-card reveal" key={w.title}><span className="why-num">0{i + 1}</span><h3>{w.title}</h3><p>{w.text}</p></article>)}
           </div>
         </div>
       </section>
